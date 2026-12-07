@@ -1,0 +1,25 @@
+# Install on the Python analysis service, not in the browser bundle.
+# Core data and numerical stack
+numpy
+pandas
+scipy
+statsmodels
+scikit-learn
+TA-Lib
+vectorbt
+backtrader
+ccxt
+# AI / machine learning (large optional runtime dependencies)
+torch
+xgboost
+lightgbm
+# API, streaming, workers and persistence
+fastapi
+uvicorn[standard]
+websockets
+celery[redis]
+redis
+SQLAlchemy
+psycopg[binary]
+# PostgreSQL and TimescaleDB are external database services/extensions.
+# Redis server is an external service; TradingView Lightweight Charts is installed via npm.
