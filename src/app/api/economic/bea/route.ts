@@ -16,6 +16,6 @@ export async function GET(req: Request) {
     const payload = await response.json();
     const result = payload.BEAAPI?.Results;
     if (result?.Error) throw new Error(result.Error.APIErrorDescription || "BEA API error");
-    return NextResponse.json({ status: "CONNECTED", provider: "US BEA API", dataset, table, year, receivedAt: new Date().toISOString(), data: result?.Data || [], metadata: result?.月 || null, signalsEnabled: false, note: "Official macroeconomic statistics, not real-time market prices." }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ status: "CONNECTED", provider: "US BEA API", dataset, table, year, receivedAt: new Date().toISOString(), data: result?.Data || [], signalsEnabled: false, note: "Official macroeconomic statistics, not real-time market prices." }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) { return NextResponse.json({ status: "DISCONNECTED", provider: "BEA", error: error instanceof Error ? error.message : "Request failed", signalsEnabled: false }, { status: 503 }); }
 }
