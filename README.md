@@ -8,7 +8,7 @@ Evidence-first market intelligence for **XAUUSD, ETHUSD and BTCUSD**.
 - Binance public REST venue snapshots for BTCUSD/ETHUSD via BTCUSDT/ETHUSDT.
 - MarketAPI free-tier XAUUSD probe, deliberately marked unverified with signals disabled.
 - Public/server-secret economic adapters: FRED observations and release dates, Treasury, BLS, BEA, ECB SDMX, BIS SDMX, World Bank Indicators.
-- GDELT DOC 2.0 news discovery and Federal Reserve official press-release RSS.
+- GDELT DOC 2.0 news discovery, Federal Reserve press-release RSS and Board News & Events calendar source.
 - Source register: GET /api/sources.
 - Engine registry and implementation status: GET /api/analysis/status.
 - Requirement matrix: docs/IMPLEMENTATION-MATRIX.md.
@@ -33,7 +33,7 @@ This manifest lists NumPy, Pandas, SciPy, Statsmodels, scikit-learn, TA-Lib, Vec
 - `GET /api/economic/worldbank?country=USA&indicator=NY.GDP.MKTP.CD`
 - `GET /api/economic/ecb?flow=EXR&key=D.USD.EUR.SP00.A`
 - `GET /api/economic/bis?flow=WS_CBPOL&key=Q.US`
-- `GET /api/economic/fed`
+- `GET /api/economic/fed` (official press RSS) and `GET /api/economic/fed/calendar` (official HTML calendar source)
 - `GET /api/economic/fred/releases`
 - `POST /api/economic/bls` with JSON `{"seriesIds":["CUSR0000SA0"],"startYear":"2020","endYear":"2026"}`
 - `GET /api/economic/bea?dataset=NIPA&table=T10101&year=X`
