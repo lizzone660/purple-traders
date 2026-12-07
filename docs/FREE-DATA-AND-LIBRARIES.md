@@ -9,6 +9,9 @@
 - ECB SDMX: `GET /api/economic/ecb?flow=EXR&key=D.USD.EUR.SP00.A`.
 - BIS SDMX v1: `GET /api/economic/bis?flow=WS_CBPOL&key=Q.US`.
 - Federal Reserve official press RSS: `GET /api/economic/fed`. This is a press-release feed, not a complete economic calendar.
+- Federal Reserve Board News & Events page: `GET /api/economic/fed/calendar`. Returns official source HTML; event parsing and timezone normalization are still required.
+- BLS API: `POST /api/economic/bls` with series IDs and year range; public access has quotas, optional key improves quota.
+- BEA API: `GET /api/economic/bea?dataset=NIPA&table=T10101&year=X`; requires server secret `BEA_API_KEY`.
 - Existing adapters: `GET /api/economic/treasury`, `GET /api/economic/fred`, `GET /api/sources`.
 
 ## Credentials / coverage
@@ -24,8 +27,7 @@ This manifest includes NumPy, Pandas, SciPy, Statsmodels, scikit-learn, TA-Lib, 
 PostgreSQL, TimescaleDB and Redis are server services/extensions, not Python packages that become operational merely by adding a dependency. TradingView Lightweight Charts is already an npm dependency in this Next.js project. CCXT and WebSockets require internet connectivity to reach exchanges/providers. Local ML and indicator calculations can run offline after installation and after market data has been downloaded.
 
 ## Not yet implemented / not claimed connected
-- BEA API adapter and BLS API adapter.
-- A true full Federal Reserve / global economic event calendar. FRED release dates are not a complete worldwide calendar.
+- A parsed, normalized Federal Reserve / global economic event calendar. The Fed calendar route currently retrieves source HTML; FRED release dates are not a complete worldwide calendar.
 - ALFRED vintage-aware historical event reconstruction.
 - Provider schema validation, normalized SDMX CSV/JSON parsing and scheduled ingestion jobs for every source.
 - Live WebSocket tick ingestion, Exness/MT5 bridge, persistent TimescaleDB, Redis workers, and all technical/SMC/quant/ML algorithms.
