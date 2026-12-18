@@ -1,3 +1,9 @@
+# PURPLE QUANTUM — Purple Quantum Autonomous Trading Intelligence & Scalping System
+
+Repository project name remains `purple-traders`; product brand is PURPLE QUANTUM.
+
+See [the full system specification](docs/PURPLE-QUANTUM-SYSTEM-SPEC.md) for product scope, architecture, C++/Python responsibilities, live data requirements, multi-timeframe analysis, SMC, news, risk, compounding safeguards, alerts and release gates.
+
 # PURPLE TRADERS
 
 Evidence-first market intelligence for **XAUUSD, ETHUSD and BTCUSD**.
